@@ -1,0 +1,21 @@
+FROM node:20-alpine
+
+ENV NODE_ENV=production
+ENV PORT 3000
+
+# Create app directory
+WORKDIR /app
+
+# Copy package files and install dependencies
+COPY ui/package.json ui/package-lock.json* ./
+RUN npm install --production --legacy-peer-deps
+
+# Copy application code
+COPY ui .
+
+# Build the application
+RUN npm run build
+
+EXPOSE 3000
+
+CMD ["npm", "start"]

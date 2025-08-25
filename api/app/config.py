@@ -61,6 +61,13 @@ class Settings:
         self.git_user_name: str = os.getenv("GIT_USER_NAME", "Dev")
         self.git_user_email: str = os.getenv("GIT_USER_EMAIL", "dev@example.com")
 
+        # DigitalOcean specific settings
+        self.is_digitalocean: bool = os.getenv("DIGITALOCEAN_APP_NAME") is not None
+        
+        # If running in DigitalOcean and using PostgreSQL, ensure we have the right database URL
+        if self.is_digitalocean and os.getenv("DATABASE_URL") and "postgresql" in os.getenv("DATABASE_URL", ""):
+            self.database_url = os.getenv("DATABASE_URL")
+
         # Derived flags
         self.llm_disabled: bool = not bool(self.openrouter_api_key)
 

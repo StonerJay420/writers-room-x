@@ -5,6 +5,7 @@ the `configs/` directory. It uses Pydantic models to ensure the shapes of
 the YAML contents match expectations and caches results for reuse.
 """
 
+import os
 from functools import lru_cache
 from pathlib import Path
 from typing import Any, Dict, List, Optional
@@ -54,6 +55,12 @@ class PersonasConfig(BaseModel):
     personas: Dict[str, PersonaSpec]
 
 
+def is_digitalocean_environment():
+    """Check if running in DigitalOcean environment."""
+    # DigitalOcean App Platform sets this environment variable
+    return os.getenv("DIGITALOCEAN_APP_NAME") is not None
+
+
 
 def _load_yaml(path: Path) -> Any:
     if not path.exists():
@@ -66,11 +73,17 @@ def _load_yaml(path: Path) -> Any:
 def load_agents_cfg() -> Dict:
     """Load and validate agents configuration."""
     try:
-        data = _load_yaml(CONFIG_DIR / "agents.yaml")
+        # Use DigitalOcean-specific config if in DigitalOcean environment
+        if is_digitalocean_environment():
+            config_file = "agents_digitalocean.yaml"
+        else:
+            config_file = "agents.yaml"
+            
+        data = _load_yaml(CONFIG_DIR / config_file)
         cfg = AgentsConfig.parse_obj(data)
         return cfg.__root__
     except Exception as exc:
-        raise HTTPException(status_code=500, detail=f"Invalid agents.yaml: {exc}")
+        raise HTTPException(status_code=500, detail=f"Invalid agents config: {exc}")
 
 
 @lru_cache()

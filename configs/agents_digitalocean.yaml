@@ -1,0 +1,89 @@
+# Agent configurations for DigitalOcean deployment
+agents:
+  supervisor:
+    model: "openai/gpt-4-turbo"
+    tools: []
+  
+  alt_endings:
+    model: "openai/gpt-4-turbo"
+    tools: []
+  
+  chaos:
+    model: "openai/gpt-4-turbo"
+    tools: []
+  
+  co_author:
+    model: "openai/gpt-4-turbo"
+    tools: []
+  
+  dialogue_demon:
+    model: "openai/gpt-4-turbo"
+    tools: []
+  
+  dialogue_improv:
+    model: "openai/gpt-4-turbo"
+    tools: []
+  
+  dreamscape:
+    model: "openai/gpt-4-turbo"
+    tools: []
+  
+  foreshadow_auditor:
+    model: "openai/gpt-4-turbo"
+    tools: []
+  
+  genre_reimagine:
+    model: "openai/gpt-4-turbo"
+    tools: []
+  
+  grim_editor:
+    model: "openai/gpt-4-turbo"
+    tools: []
+  
+  lore_archivist:
+    model: "openai/gpt-4-turbo"
+    tools: []
+  
+  moodboard:
+    model: "openai/gpt-4-turbo"
+    tools: []
+  
+  pacing_surgeon:
+    model: "openai/gpt-4-turbo"
+    tools: []
+  
+  plot_twister:
+    model: "openai/gpt-4-turbo"
+    tools: []
+  
+  pov_flip:
+    model: "openai/gpt-4-turbo"
+    tools: []
+  
+  red_team:
+    model: "openai/gpt-4-turbo"
+    tools: []
+  
+  reviewer_pack:
+    model: "openai/gpt-4-turbo"
+    tools: []
+  
+  subplot_weaver:
+    model: "openai/gpt-4-turbo"
+    tools: []
+  
+  symbolism_mapper:
+    model: "openai/gpt-4-turbo"
+    tools: []
+  
+  theme_analyzer:
+    model: "openai/gpt-4-turbo"
+    tools: []
+  
+  tone_metrics:
+    model: "openai/gpt-4-turbo"
+    tools: []
+  
+  voice_simulator:
+    model: "openai/gpt-4-turbo"
+    tools: []

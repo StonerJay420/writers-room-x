@@ -1,0 +1,77 @@
+name: writers-room-x
+region: nyc
+services:
+  - name: writers-room-api
+    github:
+      repo: StonerJay420/writers-room-x
+      branch: digitalocean-migration
+      deploy_on_push: true
+    source_dir: api
+    dockerfile_path: docker/Dockerfile.api.digitalocean
+    http_port: 8080
+    instance_size_slug: basic-xs
+    instance_count: 1
+    routes:
+      - path: /api
+    envs:
+      - key: DATABASE_URL
+        value: ${db.DATABASE_URL}
+      - key: CHROMA_HOST
+        value: ${chroma-db.HOSTNAME}
+      - key: CHROMA_PORT
+        value: "8000"
+      - key: OPENROUTER_API_KEY
+        type: SECRET
+        value: ""
+      - key: GIT_USER_NAME
+        value: "DigitalOcean App"
+      - key: GIT_USER_EMAIL
+        value: "app@digitalocean.com"
+
+  - name: writers-room-ui
+    github:
+      repo: StonerJay420/writers-room-x
+      branch: digitalocean-migration
+      deploy_on_push: true
+    source_dir: ui
+    dockerfile_path: docker/Dockerfile.ui.digitalocean
+    http_port: 3000
+    instance_size_slug: basic-xs
+    instance_count: 1
+    routes:
+      - path: /
+    envs:
+      - key: API_BASE
+        value: ${_self.APP_URL}/api
+      - key: NEXT_PUBLIC_ENABLE_THEME_TOGGLE
+        value: "true"
+      - key: NEXT_PUBLIC_ACCENT_PRIMARY
+        value: "#8A2BE2"
+      - key: NEXT_PUBLIC_ACCENT_SECONDARY
+        value: "#00FFFF"
+      - key: NEXT_PUBLIC_READONLY
+        value: "false"
+
+  - name: chroma-db
+    image:
+      registry_type: DOCKER_HUB
+      repository: ghcr.io/chroma-core/chroma
+      tag: latest
+    http_port: 8000
+    instance_size_slug: basic-s
+    instance_count: 1
+    routes:
+      - path: /chroma
+    volumes:
+      - name: chroma-data
+        mount_path: /chroma
+        size_gb: 10
+
+databases:
+  - name: writers-room-db
+    engine: PG
+    version: "15"
+    production: false
+    cluster_name: writers-room-postgres
+    db_name: writers_room
+    db_user: writers_room_user
