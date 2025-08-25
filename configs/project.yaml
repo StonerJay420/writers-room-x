@@ -1,0 +1,13 @@
+edge_intensity: 1
+patch_variants:
+  - safe
+  - bold
+  - red_team
+chapter_reversal_percent:
+  - 8
+  - 11
+  - 50
+banned_global:
+  - neon
+  - echoes
+  - symphony

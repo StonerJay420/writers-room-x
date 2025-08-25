@@ -1,0 +1,12 @@
+# Example metrics configuration for Writers' Room X.
+
+flesch:
+  min: 50
+  max: 80
+avg_sentence_length:
+  min: 8
+  max: 18
+active_verb_ratio:
+  min: 0.5
+  max: 1.0
+# Additional metrics can be added here as needed.
