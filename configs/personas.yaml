@@ -1,0 +1,10 @@
+personas:
+  romantic_realist:
+    label: "Romantic Realist"
+    temp: 0.7
+  brutalist_poet:
+    label: "Brutalist Poet"
+    temp: 0.8
+  cyberpunk_satirist:
+    label: "Cyberpunk Satirist"
+    temp: 0.9

@@ -1,0 +1,11 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Define CSS variables for accent colors.  These default to values
+   from the Tailwind theme but may be overridden via inline styles in
+   the root layout using environment variables. */
+:root {
+  --color-accent-primary: #8A2BE2;
+  --color-accent-secondary: #00FFFF;
+}
